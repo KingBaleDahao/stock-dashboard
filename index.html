@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI �＄エ�崇�浠�〃� - 婢璧风��ü (688008)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e4e4e7;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        .header .subtitle {
+            color: #a1a1aa;
+            font-size: 1.1rem;
+        }
+        .stock-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .stock-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .stock-code {
+            color: #00d9ff;
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+        .stock-price {
+            text-align: right;
+        }
+        .price-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff6b6b;
+        }
+        .price-change {
+            font-size: 1.2rem;
+            color: #ff6b6b;
+            margin-top: 5px;
+        }
+        .conclusion-card {
+            background: linear-gradient(135deg, rgba(0,217,255,0.15), rgba(0,255,136,0.1));
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(0,217,255,0.3);
+            text-align: center;
+        }
+        .conclusion-card h2 {
+            color: #00ff88;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        .conclusion-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h3 .icon {
+            font-size: 1.5rem;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .data-table tr {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .data-table tr:last-child {
+            border-bottom: none;
+        }
+        .data-table td {
+            padding: 12px 0;
+        }
+        .data-table td:first-child {
+            color: #a1a1aa;
+        }
+        .data-table td:last-child {
+            text-align: right;
+            font-weight: 500;
+        }
+        .positive {
+            color: #00ff88;
+        }
+        .negative {
+            color: #ff6b6b;
+        }
+        .neutral {
+            color: #fbbf24;
+        }
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .tag-good {
+            background: rgba(0,255,136,0.2);
+            color: #00ff88;
+        }
+        .tag-warn {
+            background: rgba(251,191,36,0.2);
+            color: #fbbf24;
+        }
+        .tag-bad {
+            background: rgba(255,107,107,0.2);
+            color: #ff6b6b;
+        }
+        .operation-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .operation-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .strategy-item {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+        .strategy-item .label {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        .strategy-item .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .price-levels {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+        }
+        .price-level {
+            flex: 1;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+        .price-level .type {
+            color: #a1a1aa;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+        .price-level .value {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .checklist {
+            list-style: none;
+        }
+        .checklist li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+        .checklist .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #71717a;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+        }
+        .footer .warning {
+            color: #fbbf24;
+            margin-top: 10px;
+        }
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .stock-info {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .stock-price {
+                text-align: center;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>�� AI �＄エ�崇�浠�〃�</h1>
+            <p class="subtitle">�轰� AI 澶фā���鸿藉�绯荤�</p>
+        </div>
+
+        <div class="stock-info">
+            <div class="stock-name-area">
+                <span class="stock-name">婢璧风��ü</span>
+                <span class="stock-code">688008.SH</span>
+            </div>
+            <div class="stock-price">
+                <div class="price-value">楼132.00</div>
+                <div class="price-change">�� -3.10 (-2.29%)</div>
+            </div>
+        </div>
+
+        <div class="conclusion-card">
+            <h2>�� 涓ü�ヨ�� 稿�缁璁�</h2>
+            <p class="conclusion-text">涓缁╃歌�+���璋锛AI��榫澶村ü骞存ョ��ｈ�üц��达���浣�杩����搞ü</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3><span class="icon">�</span> 琛�蹇��</h3>
+                <table class="data-table">
+                    <tr><td>�ü�颁环</td><td><strong>132.00 �</strong></td></tr>
+                    <tr><td>浠�ユ定璺</td><td class="negative">-3.10 (-2.29%)</td></tr>
+                    <tr><td>�ü诲��ü�</td><td>1615 浜�</td></tr>
+                    <tr><td>�㈡�</td><td>2.23%</td></tr>
+                    <tr><td>�浜ら�</td><td>33.78 浜�</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">�</span> �ü��㈠�</h3>
+                <table class="data-table">
+                    <tr><td>瓒��</td><td><span class="tag tag-warn">� 锔 ��璧板急</span></td></tr>
+                    <tr><td>�舵ü</td><td>杩缁�3澶╀�璺锛绱��璺骞6.92%</td></tr>
+                    <tr><td>涔绂荤</td><td>璺MA5绾� -2%</td></tr>
+                    <tr><td>�浜ら</td><td><span class="tag tag-good">� 娲昏�</span></td></tr>
+                    <tr><td>��浣</td><td class="positive"><strong>128-130 �</strong></td></tr>
+                    <tr><td>��浣</td><td class="neutral">138-140 �</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">��</span> �烘�㈠� (2025骞�)</h3>
+                <table class="data-table">
+                    <tr><td>�ユ�</td><td>54.56浜� <span class="positive">(+49.94%)</span></td></tr>
+                    <tr><td>�ü�╂鼎</td><td>22.36浜� <span class="positive">(+58.35%)</span></td></tr>
+                    <tr><td>EPS</td><td>1.97� <span class="positive">(+57.6%)</span></td></tr>
+                    <tr><td>姣�╃</td><td>65.6% <span class="positive">(+2.9pct)</span></td></tr>
+                    <tr><td>�绾�</td><td>姣10�℃淳3.9�</td></tr>
+                    <tr><td>�ㄦ璁㈠</td><td class="positive">>12.9浜垮</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">��</span> �����</h3>
+                <table class="data-table">
+                    <tr>
+                        <td><span class="tag tag-good">�╁ソ</span></td>
+                        <td>2025骞存ュü�╂鼎+58%瓒棰�</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-good">�╁ソ</span></td>
+                        <td>姣10�℃淳��3.9�锛�绾㈢绾�21%</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-warn">涓�ü�</span></td>
+                        <td>��瀵间��垮�璋锛�洪娴��</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-warn">�缁�</span></td>
+                        <td>AI��璧�浠�濂斤��ü��üц���</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="operation-card">
+            <h3>�� �浣寤鸿�</h3>
+            <div class="strategy-grid">
+                <div class="strategy-item">
+                    <div class="label">��嚎</div>
+                    <div class="value neutral">瑙�/杞讳�浣��</div>
+                </div>
+                <div class="strategy-item">
+                    <div class="label">涓�嚎</div>
+                    <div class="value positive">� ��瑰缓浠</div>
+                </div>
+                <div class="strategy-item">
+                    <div class="label">�跨嚎</div>
+                    <div class="value positive">� ��/� 浠</div>
+                </div>
+            </div>
+            <div class="price-levels">
+                <div class="price-level">
+                    <div class="type">涔板ュ洪�</div>
+                    <div class="value positive">128-132</div>
+                </div>
+                <div class="price-level">
+                    <div class="type">姝㈡��ü</div>
+                    <div class="value negative">120</div>
+                </div>
+                <div class="price-level">
+                    <div class="type">�� 浠蜂�</div>
+                    <div class="value positive">145-150</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>� �浣妫ü�ユ��</h3>
+            <ul class="checklist">
+                <li><span class="checkbox"></span> 纭��澶х�缁��绉���/�瀵间��垮璧板匡�</li>
+                <li><span class="checkbox"></span> 妫ü�ユ�浣��︽�锛128-130�哄锛</li>
+                <li><span class="checkbox"></span> �虫敞�浜ら��锛缂╅浼绋充负浣筹�</li>
+                <li><span class="checkbox"></span> ����璧�娴�</li>
+                <li><span class="checkbox"></span> �у朵�浣锛���缓璁��瓒杩�ü昏��20%锛</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>� ���堕达�2026骞�3�30�� | �版�ユ�锛涓�硅储瀵�ü�版氮璐㈢�绛</p>
+            <p class="warning">� 锔 浠ヤ���浠渚��ü锛涓���璧寤鸿��ü�″��椋�╋��璧�ü璋ㄦ�ü</p>
+        </div>
+    </div>
+</body>
+</html>
